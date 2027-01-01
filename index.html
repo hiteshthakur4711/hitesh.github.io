@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <title>Build Your Personal AI on Android — For Free</title>
+  <meta name="description" content="An interactive beginner-friendly guide to building a personal AI assistant on Android using free tools.">
+  <style>
+    :root{--bg:#090d1b;--panel:#11182b;--panel2:#151f36;--text:#f5f7ff;--muted:#aab5ce;--cyan:#62e6ff;--violet:#a78bfa;--line:#293653;--green:#8df0bd}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 80% 0%,#20204a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:var(--cyan)} .wrap{width:min(1100px,92%);margin:auto}
+    header{padding:22px 0;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#090d1be8;backdrop-filter:blur(14px);z-index:5}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.3px}.brand span{color:var(--cyan)}
+    nav a{text-decoration:none;color:var(--muted);font-size:.92rem;margin-left:18px}nav a:hover{color:white}
+    .hero{padding:86px 0 62px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+    .eyebrow{display:inline-block;border:1px solid #62e6ff55;color:var(--cyan);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:20px 0}
+    h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:1.13rem;color:var(--muted);max-width:650px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{border:0;border-radius:12px;padding:13px 19px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.96rem}
+    .primary{background:linear-gradient(110deg,var(--cyan),#9db2ff);color:#08101d}.secondary{border:1px solid var(--line);color:var(--text);background:#ffffff08}
+    .orb-card{background:linear-gradient(145deg,#172440,#111426);border:1px solid #52618a55;border-radius:26px;padding:26px;box-shadow:0 24px 80px #0008;transform:rotate(1deg)}
+    .orb{height:210px;border-radius:20px;background:radial-gradient(circle at 50% 45%,#62e6ff 0,#6975f6 12%,#252b64 38%,#10182d 70%);display:grid;place-items:center;position:relative;overflow:hidden}
+    .orb:before,.orb:after{content:"";position:absolute;border:1px solid #a7eaff66;border-radius:50%;width:270px;height:95px;transform:rotate(-25deg)}.orb:after{transform:rotate(55deg);width:220px;height:125px}
+    .orb b{font-size:4rem;filter:drop-shadow(0 0 22px #62e6ff);z-index:1}
+    .orb-card small{color:var(--muted)}.statline{display:flex;justify-content:space-between;margin-top:17px;gap:10px}.statline strong{display:block}.statline span{font-size:.8rem;color:var(--muted)}
+    section{padding:55px 0}.section-head{max-width:700px;margin-bottom:25px}.kicker{color:var(--cyan);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em}
+    h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.04em;line-height:1.12;margin:9px 0 12px}.sub{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0e1425);border:1px solid var(--line);border-radius:18px;padding:21px}
+    .icon{font-size:1.7rem}.card h3{margin:9px 0 5px}.card p{margin:0;color:var(--muted);font-size:.95rem}
+    .steps{display:grid;gap:13px}.step{display:grid;grid-template-columns:54px 1fr auto;gap:17px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}
+    .num{width:43px;height:43px;border-radius:13px;background:#62e6ff18;color:var(--cyan);display:grid;place-items:center;font-weight:900}
+    .step h3{margin:0 0 4px}.step p{color:var(--muted);margin:0}.tag{font-size:.75rem;color:var(--green);border:1px solid #8df0bd44;padding:4px 9px;border-radius:99px;white-space:nowrap}
+    .notice{padding:16px 18px;border-left:3px solid var(--violet);background:#a78bfa12;border-radius:0 12px 12px 0;color:#d9d2ff;margin-top:20px}
+    .play{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:stretch}.play-info,.chat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:23px}
+    .chat{display:flex;flex-direction:column;min-height:360px}.messages{flex:1;display:flex;flex-direction:column;gap:10px;max-height:300px;overflow:auto;padding:5px 0 15px}
+    .msg{max-width:88%;padding:10px 13px;border-radius:13px;font-size:.92rem}.bot{background:var(--panel2);align-self:flex-start;color:#e7edff}.user{background:#345b85;align-self:flex-end}
+    .chat-form{display:flex;gap:8px}.chat-form input{min-width:0;flex:1;background:#090f20;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;font:inherit}
+    .chat-form button{background:var(--cyan);color:#08101d;border:0;border-radius:10px;padding:0 15px;font-weight:850;cursor:pointer}
+    .resource-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.resource{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--text)}.resource span{display:block;color:var(--muted);font-size:.85rem}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:var(--muted);font-size:.88rem}
+    @media(max-width:760px){nav .links{display:none}.hero,.play{grid-template-columns:1fr}.hero{padding-top:55px}.orb-card{max-width:520px}.grid{grid-template-columns:1fr}.step{grid-template-columns:45px 1fr}.tag{grid-column:2;justify-self:start}.resource-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="wrap"><nav><div class="brand">PERSONAL<span>AI</span> / LAB</div><div class="links"><a href="#why">Overview</a><a href="#build">Build steps</a><a href="#demo">Try demo</a><a href="#resources">Resources</a></div></nav></div></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">A beginner-friendly project</span>
+      <h1>Build your own <em>personal AI</em> on Android — for free.</h1>
+      <p class="lead">Learn what a personal AI assistant is, explore the building blocks, and follow a practical path to make one on an Android phone without paying for expensive software.</p>
+      <div class="actions"><a class="btn primary" href="#build">Start the tutorial ↘</a><a class="btn secondary" href="#demo">Try the mini demo</a></div>
+    </div>
+    <div class="orb-card"><div class="orb"><b>✦</b></div><div class="statline"><div><strong>YOUR PHONE</strong><span>Android device</span></div><div><strong>YOUR ASSISTANT</strong><span>Built step by step</span></div></div></div>
+  </div>
+
+  <section id="why"><div class="wrap"><div class="section-head"><div class="kicker">01 / Understand it</div><h2>What is a personal AI?</h2><p class="sub">A personal AI assistant is a tool you can talk to for help with questions, ideas, planning, and everyday tasks. You can build a simple version by connecting an interface to an AI model or service.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">🧠</div><h3>The model</h3><p>The AI engine that interprets a message and generates a response. Some models can run locally; others work through an online service.</p></article>
+      <article class="card"><div class="icon">📱</div><h3>The Android app</h3><p>The screen where you type or speak. A beginner can prototype an interface with a mobile-friendly web page or a no-code app builder.</p></article>
+      <article class="card"><div class="icon">🔐</div><h3>Your data & privacy</h3><p>Decide what information the assistant can access. Avoid putting passwords, private keys, or sensitive personal data into demos.</p></article>
+    </div>
+  </div></section>
+
+  <section id="build"><div class="wrap"><div class="section-head"><div class="kicker">02 / Build it</div><h2>Your free starter roadmap</h2><p class="sub">You can do these steps from an Android phone. Start small, test each part, and improve it as you learn.</p></div>
+    <div class="steps">
+      <article class="step"><div class="num">1</div><div><h3>Choose how your AI will run</h3><p>Pick a hosted AI API for an easier first prototype, or explore a small local model if your phone has enough memory and processing power. Check each service's current free limits.</p></div><span class="tag">Plan</span></article>
+      <article class="step"><div class="num">2</div><div><h3>Prepare your Android workspace</h3><p>Use a mobile code editor or a browser-based coding environment. Create a project folder and start with a simple HTML, CSS, and JavaScript interface.</p></div><span class="tag">Set up</span></article>
+      <article class="step"><div class="num">3</div><div><h3>Design the chat screen</h3><p>Add a message area, a text box, and a send button. Make the layout responsive so it feels comfortable on a phone screen.</p></div><span class="tag">Interface</span></article>
+      <article class="step"><div class="num">4</div><div><h3>Connect an AI model safely</h3><p>Send the user's message to your chosen model through a secure backend. Never expose a private API key in public front-end code or a GitHub repository.</p></div><span class="tag">AI logic</span></article>
+      <article class="step"><div class="num">5</div><div><h3>Test, improve, and publish</h3><p>Try different questions, handle errors, and add useful features. GitHub Pages can host the static interface; a separate backend is needed for secret API keys and protected requests.</p></div><span class="tag">Launch</span></article>
+    </div>
+    <div class="notice"><strong>Important:</strong> This website's chat below is a local demonstration with sample responses, not a connected AI model. A real AI connection needs a model provider and a secure backend. Free plans and limits can change.</div>
+  </div></section>
+
+  <section id="demo"><div class="wrap"><div class="section-head"><div class="kicker">03 / Play with it</div><h2>Meet your mini assistant</h2><p class="sub">Try a few sample prompts. This offline demo shows how a chat interface works.</p></div>
+    <div class="play"><div class="play-info"><div class="icon">🤖</div><h3>What can I ask?</h3><p class="sub">Try one of these prompts:</p><div class="actions" style="display:grid"><button class="btn secondary suggestion" data-prompt="Give me a 3-step plan to learn coding on Android.">Help me learn coding</button><button class="btn secondary suggestion" data-prompt="Suggest three features for my personal AI.">Suggest AI features</button><button class="btn secondary suggestion" data-prompt="Explain what an AI model is in simple words.">Explain AI models</button></div></div>
+      <div class="chat"><div class="messages" id="messages" aria-live="polite"><div class="msg bot">Hi! I'm your demo assistant. Ask me about building a personal AI on Android. ✨</div></div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Type a message..." autocomplete="off" aria-label="Message"><button type="submit">Send</button></form></div>
+    </div>
+  </div></section>
+
+  <section id="resources"><div class="wrap"><div class="section-head"><div class="kicker">04 / Keep learning</div><h2>Free tools & resources</h2><p class="sub">Useful starting points. Review each tool's current terms, pricing, and Android support before using it.</p></div>
+    <div class="resource-list">
+      <a class="resource" href="https://github.com/" target="_blank" rel="noopener">GitHub <span>Store your code and track changes ↗</span></a>
+      <a class="resource" href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages <span>Publish a static website for free ↗</span></a>
+      <a class="resource" href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" rel="noopener">MDN Web Docs <span>Learn HTML, CSS, and JavaScript ↗</span></a>
+      <a class="resource" href="https://ai.google.dev/" target="_blank" rel="noopener">Google AI for Developers <span>Explore model and API documentation ↗</span></a>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">Made as a learning project · Personal AI on Android · Keep experimenting, keep learning. <span style="float:right">© <span id="year"></span></span></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const messages = document.getElementById('messages');
+  const input = document.getElementById('chatInput');
+  function addMessage(text, who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
+  function replyTo(text){
+    const t=text.toLowerCase();
+    if(t.includes('coding')||t.includes('learn')) return 'Start with HTML to build a page, then learn CSS for styling, and JavaScript for interactions. Practise by changing this website and publishing your version on GitHub Pages.';
+    if(t.includes('feature')) return 'Three useful features: (1) a chat screen, (2) saved custom instructions or preferences, and (3) voice input. Add privacy controls before storing personal information.';
+    if(t.includes('model')||t.includes('ai')) return 'An AI model is software trained to recognise patterns and generate useful outputs, such as answers to questions. Your app is the interface; the model provides the intelligence.';
+    if(t.includes('android')||t.includes('phone')) return 'You can code from Android using a browser-based editor or a mobile code editor. Build a responsive web app first, then explore turning it into an installable app.';
+    return 'Good question! This is a sample offline assistant, so its replies are limited. In a real project, connect your chat interface to an AI model through a secure backend.';
+  }
+  document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;addMessage(text,'user');input.value='';setTimeout(()=>addMessage(replyTo(text),'bot'),250);});
+  document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.prompt;document.getElementById('chatForm').requestSubmit();}));
+</script>
+</body>
+</html>
